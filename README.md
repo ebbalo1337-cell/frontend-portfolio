@@ -1,2 +1,21 @@
-# frontend-portfolio
-Tim · JavaScript, Canvas и Three.js — портфолио, две браузерные игры и демо без WebGL. https://tim-frontend-lab.maltedstoat5.chatgpt.site
+# Tim | Frontend & 3D
+[Портфолио](https://tim-frontend-lab.maltedstoat5.chatgpt.site) · [GitHub](https://github.com/ebbalo1337-cell)
+
+Распакуйте архив и откройте index.html. Для локального сервера в этой папке выполните python3 -m http.server 8080 и откройте http://localhost:8080. Для 3D нужен WebGL 2. Без него запускается отдельное мини-демо lite.html. Исходники игр представлены в виде собранных HTML со встроенными библиотеками и ресурсами.
+
+## Навигация по коду
+- index.html — функция draw строит контуры и сортирует их по глубине. tick пропускает кадры при паузе или скрытой сцене.
+- kairo.html — physics обновляет движение, hud обновляет интерфейс, frame связывает шаги игры.
+- zvon.html — showTut отвечает за подсказки, backupRun и restoreRun работают с сохранениями. Часть кода минифицирована.
+
+## Проверка
+Откройте обе игры из карточек. На главной странице смените форму, остановите движение, измените плотность в третьем проекте. Проверьте переход по Tab и открытие PDF.
+
+## Демо
+[Звон теней](https://tim-frontend-lab.maltedstoat5.chatgpt.site/zvon.html) · [Kairo](https://tim-frontend-lab.maltedstoat5.chatgpt.site/kairo.html) · [Резюме](Tim-CV.pdf)
+
+## Код для ревью
+- [app.js](app.js) — формы, анимация, обработчики взаимодействия.
+- [styles.css](styles.css) — авторские стили с директивами Tailwind CSS 3.
+- [lite.html](lite.html) — резервные мини-игры на Canvas 2D с управлением кнопками и клавиатурой.
+- index.html — автономная сборка со встроенными стилями, шрифтами и скриптом. Файлы app.js и styles.css дублируют исходные части для чтения. При правке этих файлов обновите и сборку.
