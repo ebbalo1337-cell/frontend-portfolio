@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tim · 2D демо</title>
 <style>body{margin:0 auto;width:min(92%,700px);background:#0b0b0d;color:#eee;font:16px/1.5 system-ui}a,small{color:#e1c290}header,section{display:flex;justify-content:space-between;margin:20px 0;gap:12px}canvas{width:100%;border:1px solid #444;border-radius:12px}button{flex:1;background:#e1c290;color:#121212;border:none;border-radius:8px;font-size:18px;height:60px;touch-action:none}h1{font-size:30px;margin:12px 0}</style>
 <header><a href="./index.html#work">← Портфолио</a><small>2D / Без WebGL 2</small></header>
-<h1></h1><p></p><canvas width="640" height="420"></canvas><section><button>←</button><button>Старт</button><button>→</button></section>
+<h1></h1><p></p><canvas width="640" height="420"></canvas><section><button type="button" aria-label="Влево">←</button><button type="button">Старт</button><button type="button" aria-label="Вправо">→</button></section>
 <small>Это отдельное мини-демо. Для полной игры откройте ссылку на устройстве с WebGL 2.</small>
 <script>
 const race=location.search.includes('kairo'),c=document.querySelector('canvas').getContext('2d'),buttons=document.querySelectorAll('button'),gold='#e1c290';
@@ -14,7 +14,7 @@ function act(i){
  buttons[1].textContent=end?'Заново':live?'Пауза':'Старт'
 }
 buttons.forEach((b,i)=>b.onclick=()=>act(i));
-onkeydown=e=>{let i=['ArrowLeft','Space','ArrowRight'].indexOf(e.code);if(i>=0){e.preventDefault();if(!e.repeat)act(i)}};
+onkeydown=e=>{if(e.code==='Space'&&e.target?.closest?.('button,a,input,textarea,select,[contenteditable=true]'))return;let i=['ArrowLeft','Space','ArrowRight'].indexOf(e.code);if(i>=0){e.preventDefault();if(!e.repeat)act(i)}};
 function item(x,y,color){
  c.save();c.translate(x,y);c.fillStyle=color;c.shadowColor=color;c.shadowBlur=18;
  if(race){c.fillRect(-24,-36,48,72);c.fillStyle='#14161f';c.fillRect(-19,-20,38,20);c.fillRect(-19,12,38,10)}
