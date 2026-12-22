@@ -7,11 +7,13 @@ on:
     paths:
       - lite.html
       - tests/lite.test.cjs
+      - tests/lite.browser.py
       - .github/workflows/lite-tests.yml
   pull_request:
     paths:
       - lite.html
       - tests/lite.test.cjs
+      - tests/lite.browser.py
       - .github/workflows/lite-tests.yml
   workflow_dispatch:
 permissions:
@@ -31,3 +33,5 @@ jobs:
         run: node --version
       - name: Test both 2D demos
         run: node --test tests/lite.test.cjs
+      - name: Test keyboard and touch in real Chrome
+        run: python3 tests/lite.browser.py
